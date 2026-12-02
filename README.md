@@ -2,15 +2,27 @@
 
 `rfd-mcp` is a standalone local stdio MCP server for searching and monitoring RedFlagDeals topics.
 
-It has no source or package dependency on the RFD frontend repository. It references RFD only through the cached JSON feed configured with `RFD_TOPICS_URL` or `RFD_TOPICS_FILE`. By default it reads the deployed `rfd-fyi` feed at:
-
-    https://github.com/carteakey/rfd
-
-The default data endpoint is:
+It has no source or package dependency on the RFD frontend repository. It references RFD only through the cached JSON feed configured with `RFD_TOPICS_URL` or `RFD_TOPICS_FILE` (it does not scrape RedFlagDeals directly). By default it reads the hosted `rfd-fyi` feed:
 
     https://rfd-fyi.pages.dev/topics.json
 
-For local development, set `RFD_TOPICS_FILE` to a JSON file or set `RFD_TOPICS_URL` to a local Pages/Wrangler endpoint.
+## Self-hosting the topics feed
+
+If you want to run everything on your own server without depending on the hosted Pages endpoint, upstream [`davegallant/rfd-fyi`](https://github.com/davegallant/rfd-fyi) ships a Docker Compose stack that caches topics locally and refreshes every 10 minutes:
+
+```sh
+git clone https://github.com/davegallant/rfd-fyi.git
+cd rfd-fyi
+docker compose up -d
+```
+
+Then point `rfd-mcp` at your local instance:
+
+```text
+RFD_TOPICS_URL=http://localhost:8788/topics.json
+```
+
+For local development or offline fixtures, you can also set `RFD_TOPICS_FILE` to a local JSON file.
 
 ## Install and build
 
