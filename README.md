@@ -1,4 +1,22 @@
-# rfd-mcp
+# rfd-mcp (Archived — Merged into [`carteakey/barfd`](https://github.com/carteakey/barfd))
+
+> **This standalone repository has been merged into [`carteakey/barfd`](https://github.com/carteakey/barfd) (*Better Alternative RFD*) and archived.**
+>
+> MCP is now built natively into the app as a zero-dependency **Streamable HTTP `/mcp` endpoint** backed directly by the cached deals KV store — no local stdio binary or Node build required:
+>
+> - **Repository:** https://github.com/carteakey/barfd
+> - **Hosted MCP endpoint:** `https://rfd.carteakey.dev/mcp`
+> - **Public read-only tools:** `search_deals`, `get_deal`, `list_top_dealers`, `deal_stats`
+> - **Optional auth-gated personal tools (`MCP_AUTH_TOKEN`):** `monitor_search`, `check_monitors`, `list_monitors`, `delete_monitor`, `track_deal`, `list_tracked_deals`, `update_tracked_deal`, `delete_tracked_deal`
+>
+> Quick client setup (Claude Code):
+> ```sh
+> claude mcp add --transport http barfd https://rfd.carteakey.dev/mcp
+> ```
+>
+> ---
+>
+> *Original standalone README retained below for reference:*
 
 `rfd-mcp` is a standalone local stdio MCP server for searching and monitoring RedFlagDeals topics.
 
